@@ -6,6 +6,7 @@ Romi32U4Encoders encoders;
 
   double wheel_diameter {7.0};
   double counts_per_rev {1440.0};
+  int effort{90};
 
 
 void setup()
@@ -13,26 +14,23 @@ void setup()
   // put your setup code here, to run once:
   Serial.begin(9600);
   Serial.println("Starting!!");
-  delay(15000);
+  delay(10000);
 
-}
 
-void loop()
-{
-  // put your main code here, to run repeatedly:
   int32_t left_counts {};
   int32_t right_counts {};
 
-  left_counts = encoders.getCountsAndResetLeft();
-  right_counts = encoders.getCountsAndResetRight();
+  encoders.getCountsAndResetLeft();
+  encoders.getCountsAndResetRight();
 
-  motors.setSpeeds(100, 100);  
+  motors.setSpeeds(effort, effort);  
   delay(1500);
-  
-  left_counts = encoders.getCountsLeft();
-  right_counts = encoders.getCountsRight();  
 
-  motors.setSpeeds(0,0);  
+  motors.setSpeeds(0, 0);
+  delay(500);
+
+  left_counts = encoders.getCountsLeft();
+  right_counts = encoders.getCountsRight();
 
   double left_distance = (left_counts/counts_per_rev) * wheel_diameter * PI;
   double right_distance = (right_counts/counts_per_rev) * wheel_diameter * PI;
@@ -51,6 +49,11 @@ void loop()
   Serial.print(central_travel_distance);
   Serial.println(" cm");
 
-  delay(10000);
+}
+
+void loop()
+{
+  // put your main code here, to run repeatedly:
+
 
 }

@@ -19,6 +19,8 @@ void setup()
 {
 
   Serial.begin(9600);
+  delay(5000);
+
 }
 
 void loop()
@@ -33,11 +35,11 @@ void loop()
       encoders.getCountsAndResetLeft();
       encoders.getCountsAndResetRight();
 
-      unsigned long current_time = millis();
-
       motors.setSpeeds(effort_array[i], effort_array[i]);
 
-      while (((millis() - current_time) / 1000) < 10)
+      unsigned long current_time = millis();      
+
+      while (((millis() - current_time) / 1000) < 7)
       {
       }
 
@@ -61,9 +63,9 @@ void loop()
     {
 
       Serial.print(value.left_count);
-      Serial.print(" ");
+      Serial.print("        ");
       Serial.print(value.right_count);
-      Serial.print(" ");
+      Serial.print("        ");
       Serial.print(value.effort);
 
       Serial.println("");
